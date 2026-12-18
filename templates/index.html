@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediksi Kurs USD/IDR</title>
+<style>
+:root{--biru:#2a78d6;--navy:#0f2f66;--oranye:#eb6834;--bg:#f3f7fd;--panel:#dfeafa;--teks:#14233c;--abu:#5b6b84}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--teks);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.45}
+.layout{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:3px solid var(--biru);padding:24px 20px}
+aside h2{color:var(--navy);margin:0 0 14px;font-size:1.25rem}main{padding:24px 32px;min-width:0}
+.banner{background:linear-gradient(120deg,#0f2f66 0%,#2a78d6 60%,#4aa3f0 100%);color:#fff;padding:24px 30px;border-radius:16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(42,120,214,.25)}
+.banner h1{margin:0;font-size:2rem}.banner p{margin:6px 0 0;color:#d6e8ff;font-size:.95rem}
+.mode{display:flex;gap:6px;margin-bottom:16px}.mode button{flex:1;padding:9px 6px;border:2px solid var(--biru);background:#fff;color:var(--biru);border-radius:10px;font-weight:600;cursor:pointer}
+.mode button.on{background:var(--biru);color:#fff}
+label{display:block;font-size:.85rem;color:var(--navy);margin:10px 0 3px;font-weight:600}
+input{width:100%;padding:8px 10px;border:1px solid #b8c9e4;border-radius:8px;font-size:.95rem;background:#fff}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.baris input{padding:6px 8px;font-size:.85rem}
+.btn{width:100%;margin-top:14px;padding:11px;border:0;border-radius:10px;background:var(--biru);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+.btn.alt{background:var(--navy)}.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.6;cursor:wait}
+.kecil{font-size:.8rem;color:var(--abu);margin-top:6px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid #cfdcf0;margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px 20px;font-weight:600;font-size:.95rem;color:var(--abu);border-radius:10px 10px 0 0;cursor:pointer}
+.tabs button.on{background:var(--panel);color:var(--biru);border-bottom:3px solid var(--biru)}
+.tab{display:none}.tab.on{display:block}
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:4px 0 16px}
+.k{background:#fff;border-left:6px solid var(--biru);border-radius:12px;padding:14px 18px;box-shadow:0 2px 8px rgba(20,35,60,.08)}
+.k.utama{border-left-color:var(--oranye);background:linear-gradient(135deg,#fff 0%,#fff1ea 100%)}
+.k small{color:var(--abu);display:block}.k b{font-size:1.65rem;font-weight:500}
+.lencana{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:.8rem;background:#fde8e8;color:#b3261e}.lencana.turun{background:#e3f6e8;color:#1b7a3a}
+h2,h3{color:var(--navy)}.info{background:#e8f1fd;border-left:5px solid var(--biru);padding:12px 16px;border-radius:8px;margin:14px 0}
+.warn{background:#fff7dc;border-left:5px solid #d9a400;padding:10px 14px;border-radius:8px;margin:10px 0;color:#7a5a00}
+.err{background:#fde8e8;border-left:5px solid #b3261e;padding:10px 14px;border-radius:8px;margin:10px 0;color:#8a1c16}
+.ok{background:#e3f6e8;border-left:5px solid #1b7a3a;padding:10px 14px;border-radius:8px;margin:10px 0;color:#14532d}
+.tbl{overflow:auto;max-height:420px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(20,35,60,.08)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th{position:sticky;top:0;background:var(--panel);color:var(--navy);text-align:left}th.n{text-align:right}table.rata{table-layout:fixed}table.rata th,table.rata td{width:20%}
+th,td{padding:7px 12px;white-space:nowrap;border-bottom:1px solid #e6edf8}td.n{text-align:right}tr.pilih td{background:#fff1ea;font-weight:600}
+.grafik{height:380px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(20,35,60,.08);padding:6px}
+details{background:#fff;border-radius:10px;padding:10px 16px;margin-top:12px;box-shadow:0 2px 8px rgba(20,35,60,.08)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:3px solid var(--biru)}main{padding:16px}}
+</style></head><body><div class="layout">
+<aside><h2>Input data</h2>
+<div class="mode"><button id="mOto" class="on">Otomatis</button><button id="mMan">Manual</button></div>
+<div id="panelOto"><label>1. Lima kurs JISDOR terakhir</label><div id="j5"></div>
+<div class="kecil">Nilai awal dari file BI di dataset. Perbarui dari situs BI bila sudah ada data baru.</div>
+<label>2. Harga pasar spot (Yahoo Finance)</label>
+<button class="btn alt" id="tarik">Tarik Data Pasar Terbaru</button><div id="statusYahoo"></div></div>
+<div id="panelMan" style="display:none"><div id="formMan"></div><button class="btn" id="prediksiMan">Prediksi</button><div class="kecil" id="ketMan"></div></div>
+</aside>
+<main><div class="banner"><h1>💱 Prediksi Kurs USD/IDR (JISDOR)</h1>
+<p>Backpropagation Neural Network · prediksi satu hari bursa ke depan · Tugas Project 3 Data Sains<p>JISDOR = Jakarta Interbank Spot Dollar Rate, kurs acuan rupiah terhadap dolar AS dari Bank Indonesia</p></div>
+<div class="tabs"><button class="on" data-t="t1">Prediksi</button><button data-t="t2">Model &amp; Evaluasi</button><button data-t="t3">Data &amp; Pengujian</button></div>
+<section id="t1" class="tab on"><div id="hasil"><div class="info">Tekan <b>Tarik Data Pasar Terbaru</b> di panel kiri, atau pakai mode Manual lalu tekan <b>Prediksi</b>.</div></div></section>
+<section id="t2" class="tab"></section>
+<section id="t3" class="tab"></section></main></div>
+<script src="/static/plotly.min.js"></script>
+<script>
+const FITUR=["Kurs_JISDOR","Open","High","Low","Close","MA_5_JISDOR"],BIRU="#2a78d6",ORANYE="#eb6834";
+const $=s=>document.querySelector(s);let A,yahoo=null,gambar={};
+const fmt=(x,d=0)=>new Intl.NumberFormat("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d}).format(x);
+const rp=(x,d=0)=>"Rp"+fmt(x,d);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function tabelHtml(rows,pilih,dec,rata){if(!rows.length)return"";const k=Object.keys(rows[0]);
+ return`<div class="tbl"><table class="${rata?"rata":""}"><tr>${k.map(c=>`<th class="${typeof rows[0][c]==="number"?"n":""}">${esc(c)}</th>`).join("")}</tr>${rows.map(r=>`<tr class="${pilih&&pilih(r)?"pilih":""}">${k.map(c=>`<td class="${typeof r[c]==="number"?"n":""}">${typeof r[c]==="number"?fmt(r[c],dec!=null?dec:(Number.isInteger(r[c])?0:(Math.abs(r[c])<10?4:2))):esc(r[c])}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function garis(id,seri,y){Plotly.newPlot(id,seri.map(s=>({x:s.x,y:s.y,name:s.n,mode:"lines",line:{color:s.c,width:2}})),
+ {hovermode:"x unified",yaxis:{title:y||"Rupiah per USD"},margin:{l:70,r:20,t:10,b:40},legend:{orientation:"h",y:1.12},paper_bgcolor:"rgba(0,0,0,0)"},{responsive:true,displaylogo:false})}
+function fTgl(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function besok(t){const d=new Date(t+"T00:00:00");do{d.setDate(d.getDate()+1)}while(d.getDay()%6===0);return fTgl(d)}
+function gambarTren(h){const m=new Map(A.jisdor.x.map((t,i)=>[t,A.jisdor.y[i]]).slice(-60));
+ (h.riwayat||[]).forEach(r=>m.set(r.t,r.k));const x=[...m.keys()].sort(),y=x.map(t=>m.get(t)),tb=besok(h.tglDasar);
+ Plotly.newPlot("gTren",[{x,y,name:"JISDOR historis",mode:"lines",line:{color:BIRU,width:2}},
+ {x:[x[x.length-1],tb],y:[y[y.length-1],h.prediksi],name:"Menuju prediksi",mode:"lines",line:{color:ORANYE,width:2,dash:"dot"},hoverinfo:"skip"},
+ {x:[tb],y:[h.prediksi],name:"Prediksi "+tb,mode:"markers",marker:{color:ORANYE,size:12,line:{color:"#fff",width:2}}}],
+ {hovermode:"x unified",yaxis:{title:"Rupiah per USD"},margin:{l:70,r:20,t:10,b:40},legend:{orientation:"h",y:1.15},paper_bgcolor:"rgba(0,0,0,0)"},{responsive:true,displaylogo:false})}
+function tampilHasil(h){const naik=h.selisih>=0,e=$("#hasil");let x="";
+ if(h.luar_rentang.length)x+=`<div class="warn">Di luar rentang dataset, hasil kurang dapat dipercaya: ${h.luar_rentang.join(", ")}</div>`;
+ if(h.disesuaikan)x+=`<div class="warn">High/Low disesuaikan agar mencakup Open dan Close (aturan yang sama dengan preprocessing).</div>`;
+ e.innerHTML=`<div class="kartu"><div class="k utama"><small>Prediksi JISDOR hari bursa berikutnya</small><b>${rp(h.prediksi,2)}</b></div>
+ <div class="k"><small>Kurs hari dasar</small><b>${rp(h.dasar,2)}</b></div>
+ <div class="k"><small>Perubahan</small><b>${naik?"+":"−"}${rp(Math.abs(h.selisih),2)}</b><br><span class="lencana ${naik?"":"turun"}">${naik?"↑":"↓"} ${h.persen>=0?"+":""}${fmt(h.persen,3)}%</span></div></div>
+ <p><b>Arah:</b> ${h.arah}<br><b>Hari dasar:</b> ${h.tglDasar} · <b>Hari bursa berikutnya (perkiraan):</b> ${besok(h.tglDasar)}</p>
+ <h3>Tren kurs dan titik prediksi</h3><div class="grafik" id="gTren"></div>
+ <p class="kecil">Rata-rata galat pada data uji sekitar ${rp(A.meta.metrik_uji.MAE)}. Perubahan yang lebih kecil dari angka ini tidak dapat diandalkan. Bukan saran keuangan.</p>${x}
+ <details><summary>Nilai fitur yang diproses</summary>${tabelHtml([h.fitur])}<p class="kecil">Setelah normalisasi Min-Max: [${h.normalisasi.join(", ")}]</p></details>`;gambarTren(h)}
+function galat(m){$("#hasil").innerHTML=`<div class="err">${esc(m)}</div>`}
+async function prediksi(fitur,tanggal,riwayat){const r=await fetch("/api/prediksi",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fitur})});
+ const j=await r.json();if(!r.ok)return galat(j.error);j.tanggal=tanggal;j.tglDasar=tanggal||A.tanggal_manual;j.riwayat=riwayat;tampilHasil(j)}
+function bacaJ5(){return[...document.querySelectorAll("#j5 .baris")].map(b=>({t:b.children[0].value,k:parseFloat(b.children[1].value)}))}
+function jalankanOto(){const j=bacaJ5(),s=$("#statusYahoo");
+ if(j.some(x=>!x.t||!(x.k>0))||new Set(j.map(x=>x.t)).size<5||j.some((x,i)=>i&&x.t<=j[i-1].t))
+  return galat("Isi kelima baris JISDOR dengan tanggal berbeda, berurutan dari terlama, dan kurs berupa angka.");
+ if(!yahoo)return;const t=j[4].t,y=yahoo[t];
+ if(!y){const k=Object.keys(yahoo).sort();s.innerHTML=`<div class="warn">Yahoo tidak punya data ${t}. Tanggal Yahoo terbaru: ${k[k.length-1]}. Samakan tanggal JISDOR atau pakai mode Manual.</div>`;return}
+ s.innerHTML=`<div class="ok">Data pasar ${t} berhasil diambil.</div>`;
+ prediksi({Kurs_JISDOR:j[4].k,MA_5_JISDOR:j.reduce((a,x)=>a+x.k,0)/5,...y},t,j.map(x=>({t:x.t,k:x.k})))}
+$("#tarik").onclick=async()=>{const b=$("#tarik");b.disabled=true;b.textContent="Mengambil data...";
+ try{const r=await fetch("/api/yahoo"),j=await r.json();if(!r.ok)throw new Error(j.error);yahoo=j.data;jalankanOto()}
+ catch(e){yahoo=null;$("#statusYahoo").innerHTML=`<div class="err">Gagal mengambil data: ${esc(e.message)}. Gunakan mode Manual.</div>`}
+ b.disabled=false;b.textContent="Tarik Data Pasar Terbaru"};
+$("#prediksiMan").onclick=()=>{const f={};FITUR.forEach(c=>f[c]=document.getElementById("f_"+c).value);prediksi(f,null,[{t:A.tanggal_manual,k:parseFloat(f.Kurs_JISDOR)}])};
+function mode(oto){$("#panelOto").style.display=oto?"":"none";$("#panelMan").style.display=oto?"none":"";
+ $("#mOto").classList.toggle("on",oto);$("#mMan").classList.toggle("on",!oto)}
+$("#mOto").onclick=()=>mode(true);$("#mMan").onclick=()=>mode(false);
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button,.tab").forEach(e=>e.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on");
+ if(!gambar[b.dataset.t]){gambar[b.dataset.t]=1;({t2:gambarT2,t3:gambarT3}[b.dataset.t]||(()=>{}))()}});
+function isiT2(){const s=A.meta.skenario,m=A.meta.metrik_uji;
+ $("#t2").innerHTML=`<h2>Model yang digunakan</h2><ul>
+ <li><b>Metode:</b> Backpropagation Neural Network, ${s.nama}</li>
+ <li><b>Arsitektur:</b> ${A.meta.input_neuron} input → ${s.layer.join(" → ")} → 1 output</li>
+ <li><b>Aktivasi:</b> ReLU (hidden), Linear (output) · <b>Optimizer:</b> Adam · <b>Loss:</b> MSE</li>
+ <li><b>Learning rate:</b> ${s.lr} · <b>Batch size:</b> ${s.batch} · <b>Epoch:</b> maksimal ${s.epoch}, berjalan ${A.meta.epoch_jalan} (early stopping, patience 15)</li>
+ <li><b>Pendekatan:</b> ${A.meta.pendekatan==="perubahan"?"memprediksi perubahan kurs; input berupa selisih Open, High, Low, Close, MA-5 terhadap JISDOR hari ini":"memprediksi level kurs dari 6 fitur"}</li></ul>
+ <div class="kartu"><div class="k utama"><small>MAE</small><b>${rp(m.MAE,2)}</b></div><div class="k"><small>MSE (Rp²)</small><b>${fmt(m.MSE,1)}</b></div>
+ <div class="k"><small>RMSE</small><b>${rp(m.RMSE,2)}</b></div><div class="k"><small>MAPE</small><b>${fmt(m.MAPE,3)}%</b></div><div class="k"><small>R²</small><b>${fmt(m.R2,4)}</b></div></div>
+ <h2>Dataset, fitur, dan target</h2>
+ <p>Sumber: <b>Bank Indonesia (JISDOR)</b> dan <b>Yahoo Finance (IDR=X)</b> · periode <b>${A.meta.periode[0]}</b> s.d. <b>${A.meta.periode[1]}</b> · <b>${A.meta.data.baris_bersih}</b> baris bersih.</p>
+ ${tabelHtml([
+ {Kode:"X1",Variabel:"Kurs_JISDOR",Peran:"Input",Deskripsi:"Kurs referensi resmi Bank Indonesia hari ini"},
+ {Kode:"X2",Variabel:"Open",Peran:"Input",Deskripsi:"Harga pembukaan pasar spot global hari ini"},
+ {Kode:"X3",Variabel:"High",Peran:"Input",Deskripsi:"Harga tertinggi pasar spot global hari ini"},
+ {Kode:"X4",Variabel:"Low",Peran:"Input",Deskripsi:"Harga terendah pasar spot global hari ini"},
+ {Kode:"X5",Variabel:"Close",Peran:"Input",Deskripsi:"Harga penutupan pasar spot global hari ini"},
+ {Kode:"X6",Variabel:"MA_5_JISDOR",Peran:"Input",Deskripsi:"Rata-rata bergerak 5 kurs JISDOR terakhir"},
+ {Kode:"Y",Variabel:"Target_JISDOR_Next",Peran:"Target",Deskripsi:"Kurs JISDOR satu hari bursa berikutnya (t+1)"}],r=>r.Peran==="Target")}
+ <p class="kecil">Ke-6 fitur diisi pengguna. Di dalam model, X2–X6 dikurangi X1 sehingga jaringan menerima ${A.meta.input_neuron} neuron input dan memprediksi perubahan kurs. Prediksi akhir = Kurs_JISDOR + perubahan.</p>
+ <h2>Eksperimen</h2><p class="kecil">Rata-rata dari 5 seed. Model dipilih dari RMSE validasi terkecil, bukan dari data uji. Baris oranye = model terpilih.</p>
+ ${tabelHtml(A.eksperimen,r=>r.Pendekatan===A.meta.pendekatan&&r.Model===s.nama)}
+ <h2>Perbandingan dengan metode sederhana (data uji)</h2>${tabelHtml(A.pembanding)}
+ <div class="info">Ketiga metode hasilnya hampir sama. BPNN tidak terbukti lebih unggul secara berarti daripada menganggap kurs besok sama dengan hari ini.</div>
+ <h2>Loss selama training (skala ternormalisasi)</h2><div class="grafik" id="g1"></div>`}
+function gambarT2(){garis("g1",[{x:A.riwayat.epoch,y:A.riwayat.loss,n:"Latih",c:BIRU},{x:A.riwayat.epoch,y:A.riwayat.val_loss,n:"Validasi",c:ORANYE}],"MSE")}
+function isiT3(){$("#t3").innerHTML=`<h2>Aktual vs prediksi pada data uji</h2><div class="grafik" id="g2"></div>
+ <p class="kecil">Sumbu tanggal adalah hari input. Perbesar grafik untuk melihat selisihnya.</p><p class="kecil">Diurutkan dari tanggal terbaru. Gulir tabel untuk melihat tanggal sebelumnya.</p>${tabelHtml(A.uji.slice().reverse(),null,2,true)}
+ <h2>Kurs JISDOR historis</h2><div class="grafik" id="g3"></div>
+ <h2>Preprocessing</h2><ul><li>Baris hasil penggabungan: <b>${A.meta.data.baris_gabungan}</b>, nilai kosong: <b>${A.meta.data.missing}</b>, duplikat: <b>${A.meta.data.duplikat}</b></li>
+ <li>Baris OHLC tidak konsisten yang diperbaiki: <b>${A.meta.data.ohlc_diperbaiki}</b></li>
+ <li>Baris bersih: <b>${A.meta.data.baris_bersih}</b> → latih <b>${A.meta.data.latih}</b>, validasi <b>${A.meta.data.validasi}</b>, uji <b>${A.meta.data.uji}</b> (berurutan, tanpa acak)</li></ul>
+ <p>Sumber: <a href="https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx" target="_blank">Bank Indonesia JISDOR</a> · <a href="https://finance.yahoo.com/quote/IDR=X/history/" target="_blank">Yahoo Finance IDR=X</a></p>`}
+function gambarT3(){const x=A.uji.map(r=>r.Tanggal_input);
+ garis("g2",[{x,y:A.uji.map(r=>r.Aktual_besok),n:"Aktual (hari berikutnya)",c:BIRU},{x,y:A.uji.map(r=>r.Prediksi_BPNN),n:"Prediksi BPNN",c:ORANYE}]);
+ garis("g3",[{x:A.jisdor.x,y:A.jisdor.y,n:"JISDOR",c:BIRU}])}
+(async()=>{A=await (await fetch("/api/awal")).json();
+ $("#j5").innerHTML=A.jisdor5.map(r=>`<div class="baris"><input type="date" value="${r.tanggal}"><input type="number" step="1" value="${r.kurs}"></div>`).join("");
+ $("#formMan").innerHTML=FITUR.map(c=>`<label>${c}</label><input type="number" step="10" id="f_${c}" value="${A.manual[c].toFixed(2)}">`).join("");
+ $("#ketMan").textContent="Nilai awal: data "+A.tanggal_manual+".";isiT2();isiT3()})();
+</script></body></html>

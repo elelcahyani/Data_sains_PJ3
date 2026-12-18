@@ -1,0 +1,12 @@
+Skenario uji,Status,Keterangan
+Halaman utama terbuka,Lulus,
+Data awal tersedia (3 eksperimen + pembanding),Lulus,
+Prediksi manual berhasil,Lulus,"Rp18,434.37"
+Prediksi sama dengan hasil training,Lulus,
+High < Low ditolak,Lulus,
+Input kosong/huruf ditolak,Lulus,
+Nilai negatif ditolak,Lulus,
+Peringatan di luar rentang,Lulus,
+High/Low otomatis disesuaikan,Lulus,
+Ambil Yahoo (disimulasikan),Lulus,
+Gagal ambil Yahoo ditangani,Lulus,

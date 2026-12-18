@@ -1,0 +1,6 @@
+# Hanya untuk melatih ulang model (python train.py). Tidak diperlukan untuk menjalankan aplikasi.
+-r requirements.txt
+tensorflow-cpu==2.22.0
+keras==3.16.0
+scikit-learn==1.9.1
+joblib==1.6.0
